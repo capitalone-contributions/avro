@@ -17,9 +17,9 @@ name: 'Test Ruby'
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main, branch-1.11, branch-1.12]
   pull_request:
-    branches: [ main ]
+    branches: [main, branch-1.11, branch-1.12]
     paths:
     - .github/workflows/test-lang-ruby.yml
     - lang/ruby/**
@@ -47,7 +47,7 @@ jobs:
           - '3.2'
           - '3.3'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -56,7 +56,7 @@ jobs:
       - name: Install Dependencies
         run: sudo apt-get update && sudo apt-get install -qqy libsnappy-dev
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: .gem
           key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
@@ -90,7 +90,7 @@ jobs:
           - '3.2'
           - '3.3'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -99,7 +99,7 @@ jobs:
       - name: Install Dependencies
         run: sudo apt-get update && sudo apt-get install -qqy libsnappy-dev
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: .gem
           key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
@@ -110,7 +110,7 @@ jobs:
         run: bundle config path .gem
 
       - name: Cache Local Maven Repository
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.m2/repository
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
